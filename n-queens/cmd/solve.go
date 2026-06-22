@@ -29,12 +29,12 @@ var solveCmd = &cobra.Command{
 			return
 		}
 
-		if err := writeSVG("solution.svg", solution); err != nil {
+		if err := writeSVG(fmt.Sprintf("solution_%s.svg", args[0]), solution); err != nil {
 			fmt.Println("Failed to write SVG:", err)
 			return
 		}
 
-		fmt.Println("Solution found! Wrote solution.svg")
+		fmt.Println("Solution found! Wrote solution to", fmt.Sprintf("solution_%s.svg", args[0]))
 	},
 }
 
